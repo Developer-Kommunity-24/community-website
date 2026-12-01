@@ -160,9 +160,9 @@ export const communities: Community[] = [
     logo: "/community-logos/core.png",
     pocs: [
       {
-        name: "K Shreekrishna Upadhyaya",
+        name: "G Madhura Shastry",
         role: "Coordinator",
-        email: "upadhyayashreekrishna@gmail.com",
+        email: "madhurashastry01@gmail.com",
       },
       {
         name: "Abhinav N G",
