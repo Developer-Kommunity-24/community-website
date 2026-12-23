@@ -40,3 +40,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+.windsurf
+.cursor
+.claude
+.agent
+.devin
+.agents
