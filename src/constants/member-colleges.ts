@@ -32,16 +32,11 @@ export const communities: Community[] = [
   {
     id: 2,
     name: "DevNation",
-    college: "AJ Institute of Engineering and Technology",
+    college: "A J Institute of Engineering and Technology",
     description:
-      "A community of developers working on innovative projects and organizing technical events to enhance coding skills and promote collaboration.",
+      "DevNation is a student-led developer community where ideas become real projects. Through workshops, peer-coding nights, tech talks, open-source initiatives, and showcases, we bring students together to learn by doing, build meaningful solutions, and collaborate across clubs creating a connected culture of innovation and shared growth.",
     logo: "/community-logos/devnation.jpeg",
     pocs: [
-      {
-        name: "Aboobakkar Twaha",
-        role: "Club President",
-        email: "aboobakkar@ajiet.edu.in",
-      },
       {
         name: "Jizel Prince D'Souza",
         role: "Core Member",
@@ -49,15 +44,15 @@ export const communities: Community[] = [
       },
       {
         name: "Muaz Ismail Mohammed",
-        role: "Core Member",
+        role: "Vice President",
         email: "6muazx@gmail.com",
       },
     ],
     representatives: [
       {
-        name: "Aboobakkar Twaha",
-        role: "Club President",
-        email: "aboobakkar@ajiet.edu.in",
+        name: "Anirudh Rao B",
+        role: "President",
+        email: "anirudhraob67@gmail.com",
       },
     ],
     website: "https://www.devnation.club",
@@ -111,14 +106,14 @@ export const communities: Community[] = [
     ],
     representatives: [
       {
-        name: "Nithin",
+        name: "Shaan Jonathan D'Souza",
         role: "Lead",
-        email: "nithinumeshanchan@gmail.com",
+        email: "sjonathandsouza@gmail.com",
       },
       {
-        name: "Shovin",
+        name: "Shravan G Kulal",
         role: "Co-Lead",
-        email: "23h46.shovin@sjec.ac.in",
+        email: "shravangkulal@gmail.com",
       },
     ],
     website: "https://www.sceptix.in",
@@ -160,9 +155,9 @@ export const communities: Community[] = [
     logo: "/community-logos/core.png",
     pocs: [
       {
-        name: "K Shreekrishna Upadhyaya",
+        name: "G Madhura Shastry",
         role: "Coordinator",
-        email: "upadhyayashreekrishna@gmail.com",
+        email: "madhurashastry01@gmail.com",
       },
       {
         name: "Abhinav N G",
