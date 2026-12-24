@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ContactType {
+  POC
+  REPRESENTATIVE
+}
+
+enum EventStatus {
+  PENDING
+  PUBLISHED
+  REJECTED
+}
+enum UserRole {
+  ADMIN
+  COMMUNITY_LEAD
+}
+
+model Community {
+  id          String   @id @default(uuid()) @db.Uuid
+  legacyId    Int      @unique
+  name        String
+  college     String
+  description String   @db.Text
+  logoUrl     String?
+  website     String?
+  managerId   String?  @unique @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  contacts CommunityContact[]
+  manager  User? @relation(fields: [managerId], references: [id], onDelete: SetNull)
+}
+ 
+model CommunityContact {
+  id           String      @id @default(uuid()) @db.Uuid
+  communityId  String      @db.Uuid
+  name         String
+  role         String
+  email        String?
+  contactType  ContactType
+  displayOrder Int         @default(0)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  community Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
+
+  @@index([communityId])
+}
+
+model Project {
+  id          String   @id @default(uuid()) @db.Uuid
+  legacyId    String   @unique
+  title       String
+  description String   @db.Text
+  imageUrl    String?
+  website     String?
+  githubUrl   String?
+  categories  String[] @default([])
+  tags        String[] @default([])
+  contributors Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Event {
+  id               String      @id
+  title            String
+  startDateTime    DateTime    @db.Timestamptz(3)
+  endDateTime      DateTime    @db.Timestamptz(3)
+  time             String?
+  location         String
+  description      String      @db.Text
+  registrationLink String?
+  joinLink         String?
+  icon             String?
+  highlight        Boolean     @default(false)
+  color            String?
+  organizationName String
+  posterUrl        String?
+  tags             String[]    @default([])
+  status           EventStatus @default(PENDING)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  @@index([status])
+  @@index([startDateTime])
+}
+
+model User {
+  id           String    @id @default(uuid()) @db.Uuid
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         UserRole
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+managedCommunity Community?
+auditLogs AuditLog[]
+  
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String?  @db.Uuid
+  action     String
+  entityType String
+  entityId   String?
+  description String? @db.Text
+  metadata   Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([entityType, entityId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+
+model EmailSubscriber {
+  id                  Int       @id @default(autoincrement())
+  email               String    @unique @db.VarChar(255)
+  isActive            Boolean   @default(true)
+  createdAt           DateTime  @default(now()) @db.Timestamptz(6)
+  unsubscribedAt      DateTime? @db.Timestamptz(6)
+  unsubscribeTokenHash String?  @unique @db.VarChar(64)
+
+  unsubscribeTokens EmailUnsubscribeToken[]
+
+  @@index([isActive])
+}
+
+model EmailUnsubscribeToken {
+  id           Int       @id @default(autoincrement())
+  subscriberId Int
+  tokenHash    String    @unique @db.VarChar(64)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(6)
+  expiresAt    DateTime  @db.Timestamptz(6)
+  usedAt       DateTime? @db.Timestamptz(6)
+
+  subscriber EmailSubscriber @relation(fields: [subscriberId], references: [id], onDelete: Cascade)
+
+  @@index([subscriberId])
+  @@index([expiresAt])
+}
