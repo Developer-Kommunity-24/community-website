@@ -47,3 +47,4 @@ next-env.d.ts
 .github
 .husky
 .windsurf
+/src/generated/prisma
