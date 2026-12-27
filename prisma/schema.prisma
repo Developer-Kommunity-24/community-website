@@ -17,6 +17,11 @@ enum EventStatus {
   PUBLISHED
   REJECTED
 }
+enum ProjectStatus {
+  PENDING
+  PUBLISHED
+  REJECTED
+}
 enum UserRole {
   ADMIN
   COMMUNITY_LEAD
@@ -24,7 +29,7 @@ enum UserRole {
 
 model Community {
   id          String   @id @default(uuid()) @db.Uuid
-  legacyId    Int      @unique
+  legacyId    Int?      @unique
   name        String
   college     String
   description String   @db.Text
@@ -56,7 +61,7 @@ model CommunityContact {
 
 model Project {
   id          String   @id @default(uuid()) @db.Uuid
-  legacyId    String   @unique
+  legacyId    String?   @unique
   title       String
   description String   @db.Text
   imageUrl    String?
@@ -65,6 +70,9 @@ model Project {
   categories  String[] @default([])
   tags        String[] @default([])
   contributors Json
+  status           ProjectStatus @default(PENDING)
+  submittedBy    String?
+  submittedEmail String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
@@ -86,6 +94,8 @@ model Event {
   posterUrl        String?
   tags             String[]    @default([])
   status           EventStatus @default(PENDING)
+   submittedBy    String?
+  submittedEmail String?
   createdAt        DateTime    @default(now())
   updatedAt        DateTime    @updatedAt
 

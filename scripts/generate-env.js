@@ -18,6 +18,7 @@ const generateSecret = () => {
 // Sample Template for env files - More can be added
 const envTemplate = `NEXT_PUBLIC_SITE_URL=http://localhost:3000
 BACKEND_URL=http://localhost:8080
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE"
 BACKEND_SECRET_KEY=${generateSecret()}
 REVALIDATION_SECRET=${generateSecret()}
 `;

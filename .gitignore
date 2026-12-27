@@ -44,7 +44,6 @@ next-env.d.ts
 .claude
 .cursor
 .devin
-.github
-.husky
+
 .windsurf
 /src/generated/prisma

@@ -71,7 +71,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 BACKEND_URL=http://localhost:8080
 BACKEND_SECRET_KEY=replace-me
 REVALIDATION_SECRET=replace-me
-
+DATABASE_URL=replace-me
 # PostHog OpenTelemetry logs
 NEXT_PUBLIC_POSTHOG_KEY=phc_xxxxxxxxxxxxxxxxx
 # Optional: use the EU endpoint if your project is in EU
