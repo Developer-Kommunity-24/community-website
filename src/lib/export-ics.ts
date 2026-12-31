@@ -30,8 +30,18 @@ function foldLine(line: string, limit = 75) {
 }
 
 function formatIcsDate(value: string | Date) {
-  const date = typeof value === "string" ? new Date(value) : value;
+  let date: Date;
+
+  if (value instanceof Date) {
+    date = value;
+  } else {
+    const hasTimezone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(value);
+
+    date = new Date(hasTimezone ? value : `${value}+05:30`);
+  }
+
   if (Number.isNaN(date.getTime())) return null;
+
   return date
     .toISOString()
     .replace(/[-:]/g, "")
