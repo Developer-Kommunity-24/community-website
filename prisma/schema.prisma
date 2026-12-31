@@ -17,11 +17,13 @@ enum EventStatus {
   PUBLISHED
   REJECTED
 }
+
 enum ProjectStatus {
   PENDING
   PUBLISHED
   REJECTED
 }
+
 enum UserRole {
   ADMIN
   COMMUNITY_LEAD
@@ -29,7 +31,7 @@ enum UserRole {
 
 model Community {
   id          String   @id @default(uuid()) @db.Uuid
-  legacyId    Int?      @unique
+  legacyId    Int?     @unique
   name        String
   college     String
   description String   @db.Text
@@ -40,9 +42,9 @@ model Community {
   updatedAt   DateTime @updatedAt
 
   contacts CommunityContact[]
-  manager  User? @relation(fields: [managerId], references: [id], onDelete: SetNull)
+  manager  User?              @relation(fields: [managerId], references: [id], onDelete: SetNull)
 }
- 
+
 model CommunityContact {
   id           String      @id @default(uuid()) @db.Uuid
   communityId  String      @db.Uuid
@@ -60,21 +62,22 @@ model CommunityContact {
 }
 
 model Project {
-  id          String   @id @default(uuid()) @db.Uuid
-  legacyId    String?   @unique
-  title       String
-  description String   @db.Text
-  imageUrl    String?
-  website     String?
-  githubUrl   String?
-  categories  String[] @default([])
-  tags        String[] @default([])
-  contributors Json
-  status           ProjectStatus @default(PENDING)
+  id             String        @id @default(uuid()) @db.Uuid
+  slug           String        @unique
+  legacyId       String?       @unique
+  title          String
+  description    String        @db.Text
+  imageUrl       String?
+  website        String?
+  githubUrl      String?
+  categories     String[]      @default([])
+  tags           String[]      @default([])
+  contributors   Json
+  status         ProjectStatus @default(PENDING)
   submittedBy    String?
   submittedEmail String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 }
 
 model Event {
@@ -94,8 +97,8 @@ model Event {
   posterUrl        String?
   tags             String[]    @default([])
   status           EventStatus @default(PENDING)
-   submittedBy    String?
-  submittedEmail String?
+  submittedBy      String?
+  submittedEmail   String?
   createdAt        DateTime    @default(now())
   updatedAt        DateTime    @updatedAt
 
@@ -104,31 +107,30 @@ model Event {
 }
 
 model User {
-  id           String    @id @default(uuid()) @db.Uuid
-  name         String
-  email        String    @unique
-  passwordHash String
-  role         UserRole
-  isActive     Boolean   @default(true)
-  lastLoginAt  DateTime?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-managedCommunity Community?
-auditLogs AuditLog[]
-  
+  id               String     @id @default(uuid()) @db.Uuid
+  name             String
+  email            String     @unique
+  passwordHash     String
+  role             UserRole
+  isActive         Boolean    @default(true)
+  lastLoginAt      DateTime?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  managedCommunity Community?
+  auditLogs        AuditLog[]
 }
 
 model AuditLog {
-  id         String   @id @default(uuid()) @db.Uuid
-  userId     String?  @db.Uuid
-  action     String
-  entityType String
-  entityId   String?
-  description String? @db.Text
-  metadata   Json?
-  ipAddress  String?
-  userAgent  String?
-  createdAt  DateTime @default(now())
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String?  @db.Uuid
+  action      String
+  entityType  String
+  entityId    String?
+  description String?  @db.Text
+  metadata    Json?
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
 
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 
@@ -138,14 +140,13 @@ model AuditLog {
   @@index([createdAt])
 }
 
-
 model EmailSubscriber {
-  id                  Int       @id @default(autoincrement())
-  email               String    @unique @db.VarChar(255)
-  isActive            Boolean   @default(true)
-  createdAt           DateTime  @default(now()) @db.Timestamptz(6)
-  unsubscribedAt      DateTime? @db.Timestamptz(6)
-  unsubscribeTokenHash String?  @unique @db.VarChar(64)
+  id                   Int       @id @default(autoincrement())
+  email                String    @unique @db.VarChar(255)
+  isActive             Boolean   @default(true)
+  createdAt            DateTime  @default(now()) @db.Timestamptz(6)
+  unsubscribedAt       DateTime? @db.Timestamptz(6)
+  unsubscribeTokenHash String?   @unique @db.VarChar(64)
 
   unsubscribeTokens EmailUnsubscribeToken[]
 
